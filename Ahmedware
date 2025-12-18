@@ -1,0 +1,78 @@
+--!strict
+-- Place this inside a ScreenGui
+
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+
+-- Create main GUI
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "VoidwareStyleGUI"
+screenGui.ResetOnSpawn = false
+screenGui.Parent = playerGui
+
+-- Main Frame
+local mainFrame = Instance.new("Frame")
+mainFrame.Size = UDim2.new(0, 300, 0, 400)
+mainFrame.Position = UDim2.new(0.5, -150, 0.5, -200)
+mainFrame.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+mainFrame.BorderSizePixel = 0
+mainFrame.Parent = screenGui
+mainFrame.ClipsDescendants = true
+
+-- UI Corner for round edges
+local corner = Instance.new("UICorner")
+corner.CornerRadius = UDim.new(0, 10)
+corner.Parent = mainFrame
+
+-- Title
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1, 0, 0, 50)
+title.Position = UDim2.new(0, 0, 0, 0)
+title.BackgroundTransparency = 1
+title.Text = "Voidware GUI"
+title.TextColor3 = Color3.fromRGB(255, 255, 255)
+title.Font = Enum.Font.GothamBold
+title.TextSize = 24
+title.Parent = mainFrame
+
+-- Discord Button
+local discordButton = Instance.new("TextButton")
+discordButton.Size = UDim2.new(0.8, 0, 0, 50)
+discordButton.Position = UDim2.new(0.1, 0, 0.8, 0)
+discordButton.BackgroundColor3 = Color3.fromRGB(114, 137, 218)
+discordButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+discordButton.Font = Enum.Font.Gotham
+discordButton.TextSize = 20
+discordButton.Text = "Join Discord"
+discordButton.Parent = mainFrame
+
+local discordCorner = Instance.new("UICorner")
+discordCorner.CornerRadius = UDim.new(0, 8)
+discordCorner.Parent = discordButton
+
+-- Open Discord link
+discordButton.MouseButton1Click:Connect(function()
+    local url = "https://discord.gg/Ahmed"
+    if syn then -- Synapse X
+        syn.request({
+            Url = url,
+            Method = "GET"
+        })
+    else
+        -- Roblox itself cannot open URLs directly, you could notify the player
+        print("Discord link: " .. url)
+    end
+end)
+
+-- Example content inside GUI
+local contentLabel = Instance.new("TextLabel")
+contentLabel.Size = UDim2.new(0.9, 0, 0.6, 0)
+contentLabel.Position = UDim2.new(0.05, 0, 0.1, 0)
+contentLabel.BackgroundTransparency = 1
+contentLabel.TextColor3 = Color3.fromRGB(200, 200, 200)
+contentLabel.Font = Enum.Font.Gotham
+contentLabel.TextSize = 18
+contentLabel.Text = "Welcome to your Voidware-style GUI!"
+contentLabel.TextWrapped = true
+contentLabel.Parent = mainFrame
